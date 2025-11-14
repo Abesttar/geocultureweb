@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GeoCulture - Pemetaan Budaya Indonesia</title>
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Marker Cluster -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
+    <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Styling -->
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">GeoCulture</div>
+
+        <div class="sidebar-section">
+            <label class="sidebar-title">🔎 Pencarian</label>
+            <input type="text" id="searchBox" placeholder="Cari nama budaya...">
+        </div>
+
+        <div class="sidebar-section">
+            <label class="sidebar-title">📁 Kategori</label>
+            <select id="categoryFilter">
+                <option value="all">Semua</option>
+                <option value="tradisi">Tradisi</option>
+                <option value="situs">Situs</option>
+                <option value="tokoh">Tokoh</option>
+                <option value="legenda">Legenda</option>
+            </select>
+        </div>
+
+        <div class="sidebar-section">
+            <button id="addStoryBtn" class="btn-primary"><i class="fa-solid fa-plus"></i> Tambah Cerita</button>
+        </div>
+
+        <div class="sidebar-section">
+            <button id="darkModeToggle" class="btn-secondary">
+                <i class="fas fa-moon"></i> Mode Gelap
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAP AREA -->
+    <main class="map-container">
+        <div id="map"></div>
+
+        <div class="map-layer-btns">
+            <button id="normalMap"><i class="fa-solid fa-globe"></i></button>
+            <button id="satelliteMap"><i class="fa-solid fa-satellite"></i></button>
+        </div>
+    </main>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h2>Tambah Cerita Budaya</h2>
+
+            <label>Nama Lokasi</label>
+            <input id="nameInput" type="text">
+
+            <label>Kategori</label>
+            <select id="categoryInput">
+                <option value="">Pilih</option>
+                <option value="tradisi">Tradisi</option>
+                <option value="situs">Situs</option>
+                <option value="tokoh">Tokoh</option>
+                <option value="legenda">Legenda</option>
+            </select>
+
+            <label>Latitude</label>
+            <input id="latInput" type="number" step="any">
+
+            <label>Longitude</label>
+            <input id="lngInput" type="number" step="any">
+
+            <label>Deskripsi</label>
+            <textarea id="descInput"></textarea>
+
+            <label>Foto / Video</label>
+            <input id="mediaInput" type="file" accept="image/*,video/*">
+
+            <button id="submitStory">Kirim Cerita</button>
+            <button id="closeModal">Tutup</button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
